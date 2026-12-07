@@ -26,11 +26,18 @@ jobs:
 
       - run: unzip -q Kadr-Puls-Studio-2.3.zip -d studio
 
+      - name: Disable automatic retries
+        run: |
+          FILE=studio/app/src/main/java/com/kadrpuls/studio/WanClient.java
+          sed -i 's/destination,"generate_video",true)/destination,"generate_video",false)/g' "$FILE"
+          sed -i 's/destination,"generate_video",choice==1)/destination,"generate_video",false)/g' "$FILE"
+          sed -i 's/destination,"run",choice==2)/destination,"run",false)/g' "$FILE"
+
       - run: echo "android.useAndroidX=true" >> studio/gradle.properties
 
       - run: bash studio/scripts/fetch-model.sh
 
-      - run: gradle -p studio --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug
+      - run: gradle -p studio --no-daemon :app:testDebugUnitTest :app:assembleDebug
 
       - run: cp studio/app/build/outputs/apk/debug/app-debug.apk Kadr-Puls-Studio-2.3.apk
 
