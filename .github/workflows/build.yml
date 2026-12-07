@@ -24,20 +24,15 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - run: unzip -q Kadr-Puls-Studio-2.0.zip -d studio
-
-      - name: Configure AndroidX
-        run: |
-          echo "android.useAndroidX=true" >> studio/gradle.properties
-          echo "org.gradle.jvmargs=-Xmx4096m" >> studio/gradle.properties
+      - run: unzip -q Kadr-Puls-Studio-2.1.zip -d studio
 
       - run: bash studio/scripts/fetch-model.sh
 
       - run: gradle -p studio --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug
 
-      - run: cp studio/app/build/outputs/apk/debug/app-debug.apk Kadr-Puls-Studio-2.0.apk
+      - run: cp studio/app/build/outputs/apk/debug/app-debug.apk Kadr-Puls-Studio-2.1.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Kadr-Puls-Studio-2.0-APK
-          path: Kadr-Puls-Studio-2.0.apk
+          name: Kadr-Puls-Studio-2.1-APK
+          path: Kadr-Puls-Studio-2.1.apk
